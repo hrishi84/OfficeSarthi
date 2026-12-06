@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { languages, markLanguageChosen } from '../i18n'
+import { track } from '../lib/analytics'
 
 /** Shown on the very first visit: big, obvious buttons, each label in its own script. */
 export function LanguagePicker({ onDone }: { onDone: () => void }) {
@@ -24,6 +25,7 @@ export function LanguagePicker({ onDone }: { onDone: () => void }) {
               onClick={() => {
                 i18n.changeLanguage(l.code)
                 markLanguageChosen()
+                track('language', { lang: l.code })
                 onDone()
               }}
             >

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { navigate } from '../lib/router'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { InstallButton } from './PwaPrompts'
+import { analyticsEnabled } from '../lib/analytics'
 
 export function Header() {
   const { t } = useTranslation()
@@ -27,6 +28,7 @@ export function PrivacyBadge() {
       <div>
         <strong>{t('privacy.badge')}</strong>
         <p>{t('privacy.detail')}</p>
+        {analyticsEnabled() && <p>{t('privacy.analytics')}</p>}
       </div>
     </div>
   )

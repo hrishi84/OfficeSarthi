@@ -7,6 +7,7 @@ import type { ScanFilter } from '../../lib/scan/process'
 import { Choices, Failed, RunButton, useJob } from '../../tools/common'
 import { useObjectUrl } from '../image/useImage'
 import { CornerEditor } from './CornerEditor'
+import { currentTool, track } from '../../lib/analytics'
 import { closeDraft, editPage, finishDraft, openDraft, renderDraft, type Draft, type Page } from './pages'
 
 type Mode = 'scan' | 'photos'
@@ -234,6 +235,7 @@ function MakePdf({ pages, prefix }: { pages: Page[]; prefix: string }) {
 function PdfResult({ blob, name, pages }: { blob: Blob; name: string; pages: number }) {
   const { t } = useTranslation()
   const url = useObjectUrl(blob)
+  useEffect(() => { track('result', { tool: currentTool(), pages }) }, [blob, pages])
   const file = new File([blob], name, { type: 'application/pdf' })
   const canShare = typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })
   return (
@@ -245,9 +247,9 @@ function PdfResult({ blob, name, pages }: { blob: Blob; name: string; pages: num
       </dl>
       <p className="muted break">📄 {name}</p>
       <div className="result__actions">
-        <a className="btn btn--primary btn--big" href={url} download={name}>⬇️ {t('scan.savePdf')}</a>
+        <a className="btn btn--primary btn--big" href={url} download={name} onClick={() => track('save', { tool: currentTool() })}>⬇️ {t('scan.savePdf')}</a>
         {url && <a className="btn btn--ghost btn--big" href={url} target="_blank" rel="noreferrer">👁️ {t('scan.open')}</a>}
-        {canShare && <button className="btn btn--ghost btn--big" onClick={() => navigator.share({ files: [file] }).catch(() => {})}>📤 {t('img.share')}</button>}
+        {canShare && <button className="btn btn--ghost btn--big" onClick={() => { track('share', { tool: currentTool() }); navigator.share({ files: [file] }).catch(() => {}) }}>📤 {t('img.share')}</button>}
       </div>
     </section>
   )

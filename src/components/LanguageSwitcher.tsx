@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { languages, markLanguageChosen } from '../i18n'
+import { track } from '../lib/analytics'
 
 export function LanguageSwitcher() {
   const { t, i18n } = useTranslation()
@@ -12,6 +13,7 @@ export function LanguageSwitcher() {
         onChange={(e) => {
           i18n.changeLanguage(e.target.value)
           markLanguageChosen()
+          track('language', { lang: e.target.value })
         }}
       >
         {languages.map((l) => (
