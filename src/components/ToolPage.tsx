@@ -7,6 +7,8 @@ import { PrivacyBadge } from './Header'
 
 /** Tools that are built. Each loads only when opened, which keeps the home screen fast on slow phones. */
 const BUILT: Record<string, LazyExoticComponent<ComponentType>> = {
+  scan: lazy(() => import('../tools/Scan')),
+  imagesToPdf: lazy(() => import('../tools/ImagesToPdf')),
   compressImage: lazy(() => import('../tools/CompressImage')),
   resizeImage: lazy(() => import('../tools/ResizeImage')),
   cropImage: lazy(() => import('../tools/CropImage')),

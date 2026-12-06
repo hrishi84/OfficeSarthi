@@ -148,5 +148,50 @@
     "button": "Make it ready for the form",
     "belowMin": "The form asks for at least {{min}}, but this file is smaller. Try a sharper photo, or a bigger width and height.",
     "shrunk": "The photo was too detailed to fit the size limit, so its width and height were reduced a little."
+  },
+  "scan": {
+    "takePhoto": "Take photo of the page",
+    "takePhotoHint": "Keep the paper flat on a dark table, in good light",
+    "fromGallery": "Choose photos from gallery",
+    "addPage": "Add next page",
+    "addPhotos": "Add more photos",
+    "choosePhotos": "Choose photos",
+    "choosePhotosHint": "You can choose many photos at once. Each photo becomes one page.",
+    "pages_one": "{{count}} page",
+    "pages_other": "{{count}} pages",
+    "pageN": "Page {{n}}",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "edit": "Fix corners or colour",
+    "remove": "Remove page",
+    "cornersTitle": "Check the corners",
+    "cornersFound": "We found the page. Drag the yellow dots if a corner is not right.",
+    "cornersNotFound": "Drag the 4 dots to the 4 corners of the paper.",
+    "cancel": "Cancel",
+    "next": "Next",
+    "lookTitle": "Choose how it looks",
+    "filter": "Look",
+    "filters": {
+      "document": "Clean scan",
+      "bw": "Black & white",
+      "color": "Original"
+    },
+    "filterHints": {
+      "document": "White paper, clear text, keeps colour",
+      "bw": "Like a photocopy, smallest file",
+      "color": "Exactly like the photo"
+    },
+    "rotate": "Turn page",
+    "backToCorners": "Corners",
+    "savePage": "Save page",
+    "pageSize": "Page size",
+    "a4Hint": "Standard paper, best for printing",
+    "fit": "Same as photo",
+    "fitHint": "No white border",
+    "makePdf": "Make PDF",
+    "pdfReady": "Your PDF is ready",
+    "pagesLabel": "Pages",
+    "savePdf": "Save PDF",
+    "open": "Open"
   }
 }
