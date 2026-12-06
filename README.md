@@ -39,3 +39,9 @@ Fonts for other scripts (e.g. Gujarati, Tamil) can be added from `@fontsource` i
 2. ✅ Image tools: convert, crop, resize, reduce to target KB, form photo/signature
 3. ✅ PDF scanner: camera capture, edge detection, perspective fix, scan filter, multi-page PDF (+ Photos to PDF)
 4. ZIP tools and launch
+
+## Deploy
+
+`.github/workflows/deploy-pages.yml` builds and publishes to GitHub Pages on every push to `main`.
+One-time setup: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The build uses relative paths, so it also works on any other static host (Netlify, Cloudflare Pages) as-is.
