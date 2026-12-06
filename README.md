@@ -36,6 +36,6 @@ Fonts for other scripts (e.g. Gujarati, Tamil) can be added from `@fontsource` i
 ## Roadmap
 
 1. ✅ Foundation: app shell, PWA, languages
-2. Image tools: convert, crop, resize, reduce to target KB, form photo/signature
+2. ✅ Image tools: convert, crop, resize, reduce to target KB, form photo/signature
 3. PDF scanner: camera capture, edge detection, perspective fix, scan filter, multi-page PDF
 4. ZIP tools and launch

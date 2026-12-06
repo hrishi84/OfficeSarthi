@@ -1,11 +1,22 @@
 {
-  "_meta": { "name": "English", "englishName": "English", "order": 1 },
-  "app": { "name": "OfficeSarthi", "tagline": "Simple tools for everyday office work" },
+  "_meta": {
+    "name": "English",
+    "englishName": "English",
+    "order": 1
+  },
+  "app": {
+    "name": "OfficeSarthi",
+    "tagline": "Simple tools for everyday office work"
+  },
   "privacy": {
     "badge": "Your files stay on your device",
     "detail": "Nothing is uploaded. Works without internet after the first visit."
   },
-  "language": { "choose": "Choose your language", "label": "Language", "continue": "Continue" },
+  "language": {
+    "choose": "Choose your language",
+    "label": "Language",
+    "continue": "Continue"
+  },
   "drop": {
     "title": "Choose a file",
     "hint": "Tap here to pick a file, or drag it here",
@@ -15,18 +26,51 @@
     "files_one": "{{count}} file selected",
     "files_other": "{{count}} files selected"
   },
-  "home": { "allTools": "All tools" },
-  "category": { "pdf": "PDF & Scan", "image": "Photos", "zip": "ZIP files" },
+  "home": {
+    "allTools": "All tools"
+  },
+  "category": {
+    "pdf": "PDF & Scan",
+    "image": "Photos",
+    "zip": "ZIP files"
+  },
   "tools": {
-    "scan": { "title": "Scan to PDF", "desc": "Use your camera to scan papers into a PDF" },
-    "imagesToPdf": { "title": "Photos to PDF", "desc": "Join photos into one PDF file" },
-    "compressImage": { "title": "Reduce photo size", "desc": "Make a photo smaller in KB, e.g. under 100 KB" },
-    "resizeImage": { "title": "Resize photo", "desc": "Change the width and height of a photo" },
-    "cropImage": { "title": "Crop photo", "desc": "Keep only the part of the photo you need" },
-    "convertImage": { "title": "Change photo format", "desc": "Convert between JPG, PNG and WebP" },
-    "formPhoto": { "title": "Photo & signature for forms", "desc": "Get the right size for online form uploads" },
-    "unzip": { "title": "Open ZIP file", "desc": "Take out the files inside a ZIP" },
-    "zip": { "title": "Make ZIP file", "desc": "Put many files into one ZIP" }
+    "scan": {
+      "title": "Scan to PDF",
+      "desc": "Use your camera to scan papers into a PDF"
+    },
+    "imagesToPdf": {
+      "title": "Photos to PDF",
+      "desc": "Join photos into one PDF file"
+    },
+    "compressImage": {
+      "title": "Reduce photo size",
+      "desc": "Make a photo smaller in KB, e.g. under 100 KB"
+    },
+    "resizeImage": {
+      "title": "Resize photo",
+      "desc": "Change the width and height of a photo"
+    },
+    "cropImage": {
+      "title": "Crop photo",
+      "desc": "Keep only the part of the photo you need"
+    },
+    "convertImage": {
+      "title": "Change photo format",
+      "desc": "Convert between JPG, PNG and WebP"
+    },
+    "formPhoto": {
+      "title": "Photo & signature for forms",
+      "desc": "Get the right size for online form uploads"
+    },
+    "unzip": {
+      "title": "Open ZIP file",
+      "desc": "Take out the files inside a ZIP"
+    },
+    "zip": {
+      "title": "Make ZIP file",
+      "desc": "Put many files into one ZIP"
+    }
   },
   "tool": {
     "back": "Back",
@@ -39,5 +83,70 @@
     "updateAvailable": "A new version is available",
     "update": "Update",
     "close": "Close"
+  },
+  "img": {
+    "pick": "Choose a photo",
+    "pickHint": "Pick a photo from your gallery, or take one with the camera",
+    "loading": "Opening photo…",
+    "loadError": "This photo could not be opened. Please try a JPG or PNG photo.",
+    "another": "Use another photo",
+    "working": "Working…",
+    "failed": "Something went wrong. Please try again, or try another photo.",
+    "ready": "Your photo is ready",
+    "size": "File size",
+    "dimensions": "Width × height (pixels)",
+    "smaller": "{{percent}}% smaller",
+    "save": "Save photo",
+    "share": "Share"
+  },
+  "compress": {
+    "target": "The photo should be under",
+    "other": "Other",
+    "customLabel": "Maximum size",
+    "alreadySmall": "This photo is already under {{size}}. You can use it as it is, or make it even smaller.",
+    "button": "Reduce size"
+  },
+  "resize": {
+    "how": "How do you want to resize?",
+    "byPercent": "Make smaller by %",
+    "byPixels": "Exact size in pixels",
+    "newSize": "New size",
+    "width": "Width",
+    "height": "Height",
+    "keepShape": "Keep the same shape (don't stretch)",
+    "button": "Resize photo"
+  },
+  "crop": {
+    "shape": "Shape",
+    "shapes": {
+      "free": "Any shape",
+      "square": "Square",
+      "passport": "Passport photo",
+      "wide": "Wide 4:3",
+      "tall": "Tall 3:4"
+    },
+    "hint": "Drag the box to move it. Drag its corners to make it bigger or smaller.",
+    "button": "Crop photo"
+  },
+  "convert": {
+    "to": "Change to",
+    "hints": {
+      "jpg": "Best for photos. Accepted everywhere.",
+      "png": "Sharp and clear. Bigger file.",
+      "webp": "Smallest file. Some old websites don't accept it."
+    },
+    "button": "Convert to {{format}}"
+  },
+  "form": {
+    "what": "What do you need?",
+    "photo": "Photo",
+    "signature": "Signature",
+    "check": "These are common sizes. Check what your form asks for and change the numbers if needed.",
+    "minKb": "Minimum size",
+    "maxKb": "Maximum size",
+    "clean": "Clean up: make paper white and ink dark (good for signatures)",
+    "button": "Make it ready for the form",
+    "belowMin": "The form asks for at least {{min}}, but this file is smaller. Try a sharper photo, or a bigger width and height.",
+    "shrunk": "The photo was too detailed to fit the size limit, so its width and height were reduced a little."
   }
 }
