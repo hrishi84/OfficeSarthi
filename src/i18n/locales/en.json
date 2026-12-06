@@ -1,0 +1,43 @@
+{
+  "_meta": { "name": "English", "englishName": "English", "order": 1 },
+  "app": { "name": "OfficeSarthi", "tagline": "Simple tools for everyday office work" },
+  "privacy": {
+    "badge": "Your files stay on your device",
+    "detail": "Nothing is uploaded. Works without internet after the first visit."
+  },
+  "language": { "choose": "Choose your language", "label": "Language", "continue": "Continue" },
+  "drop": {
+    "title": "Choose a file",
+    "hint": "Tap here to pick a file, or drag it here",
+    "question": "What do you want to do with this file?",
+    "unsupported": "This file cannot be opened yet.",
+    "clear": "Choose a different file",
+    "files_one": "{{count}} file selected",
+    "files_other": "{{count}} files selected"
+  },
+  "home": { "allTools": "All tools" },
+  "category": { "pdf": "PDF & Scan", "image": "Photos", "zip": "ZIP files" },
+  "tools": {
+    "scan": { "title": "Scan to PDF", "desc": "Use your camera to scan papers into a PDF" },
+    "imagesToPdf": { "title": "Photos to PDF", "desc": "Join photos into one PDF file" },
+    "compressImage": { "title": "Reduce photo size", "desc": "Make a photo smaller in KB, e.g. under 100 KB" },
+    "resizeImage": { "title": "Resize photo", "desc": "Change the width and height of a photo" },
+    "cropImage": { "title": "Crop photo", "desc": "Keep only the part of the photo you need" },
+    "convertImage": { "title": "Change photo format", "desc": "Convert between JPG, PNG and WebP" },
+    "formPhoto": { "title": "Photo & signature for forms", "desc": "Get the right size for online form uploads" },
+    "unzip": { "title": "Open ZIP file", "desc": "Take out the files inside a ZIP" },
+    "zip": { "title": "Make ZIP file", "desc": "Put many files into one ZIP" }
+  },
+  "tool": {
+    "back": "Back",
+    "comingSoon": "This tool is being built and will be ready soon.",
+    "selectedFile": "Selected file"
+  },
+  "pwa": {
+    "install": "Install app",
+    "offlineReady": "Ready to work without internet",
+    "updateAvailable": "A new version is available",
+    "update": "Update",
+    "close": "Close"
+  }
+}
