@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRegisterSW } from 'virtual:pwa-register/react'
+import { track } from '../lib/analytics'
 
 type BeforeInstallPromptEvent = Event & { prompt: () => Promise<void> }
 
@@ -10,7 +11,7 @@ export function InstallButton() {
   const [evt, setEvt] = useState<BeforeInstallPromptEvent | null>(null)
   useEffect(() => {
     const onPrompt = (e: Event) => { e.preventDefault(); setEvt(e as BeforeInstallPromptEvent) }
-    const onInstalled = () => setEvt(null)
+    const onInstalled = () => { setEvt(null); track('install') }
     window.addEventListener('beforeinstallprompt', onPrompt)
     window.addEventListener('appinstalled', onInstalled)
     return () => {

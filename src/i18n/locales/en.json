@@ -10,7 +10,8 @@
   },
   "privacy": {
     "badge": "Your files stay on your device",
-    "detail": "Nothing is uploaded. Works without internet after the first visit."
+    "detail": "Nothing is uploaded. Works without internet after the first visit.",
+    "analytics": "We only count visits anonymously, without cookies, to see how many people use the app and from where."
   },
   "language": {
     "choose": "Choose your language",

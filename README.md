@@ -45,3 +45,9 @@ Fonts for other scripts (e.g. Gujarati, Tamil) can be added from `@fontsource` i
 `.github/workflows/deploy-pages.yml` builds and publishes to GitHub Pages on every push to `main`.
 One-time setup: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 The build uses relative paths, so it also works on any other static host (Netlify, Cloudflare Pages) as-is.
+
+## Analytics (optional)
+
+Anonymous, cookieless counts via [Umami](https://umami.is): visitors, country/state/city, devices, and which tools are used.
+Off by default. To turn it on, put your Umami website ID in `src/analytics.config.ts`.
+Events sent: screen views, `language`, `result` / `save` / `share` (with the tool id and page count), `install`. File names and contents are never sent.

@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { formatBytes } from '../../lib/tools'
 import { useObjectUrl } from './useImage'
+import { currentTool, track } from '../../lib/analytics'
+import { useEffect } from 'react'
 
 export type ImageResult = { blob: Blob; name: string; width: number; height: number; note?: string }
 
@@ -8,6 +10,7 @@ export type ImageResult = { blob: Blob; name: string; width: number; height: num
 export function Result({ result, originalSize }: { result: ImageResult; originalSize: number }) {
   const { t } = useTranslation()
   const url = useObjectUrl(result.blob)
+  useEffect(() => { track('result', { tool: currentTool() }) }, [result])
   const file = new File([result.blob], result.name, { type: result.blob.type })
   const canShare = typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })
   const saved = originalSize - result.blob.size
@@ -23,11 +26,11 @@ export function Result({ result, originalSize }: { result: ImageResult; original
       </dl>
       {result.note && <p className="alert alert--info">{result.note}</p>}
       <div className="result__actions">
-        <a className="btn btn--primary btn--big" href={url} download={result.name}>⬇️ {t('img.save')}</a>
+        <a className="btn btn--primary btn--big" href={url} download={result.name} onClick={() => track('save', { tool: currentTool() })}>⬇️ {t('img.save')}</a>
         {canShare && (
           <button
             className="btn btn--ghost btn--big"
-            onClick={() => navigator.share({ files: [file] }).catch(() => {})}
+            onClick={() => { track('share', { tool: currentTool() }); navigator.share({ files: [file] }).catch(() => {}) }}
           >
             📤 {t('img.share')}
           </button>
