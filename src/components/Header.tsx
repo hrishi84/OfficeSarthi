@@ -8,7 +8,7 @@ export function Header() {
   return (
     <header className="header">
       <a className="brand" href="#/" onClick={(e) => { e.preventDefault(); navigate('/') }}>
-        <img src="/icons/icon-192.png" alt="" width={40} height={40} />
+        <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" width={40} height={40} />
         <span className="brand__name">{t('app.name')}</span>
       </a>
       <div className="header__actions">

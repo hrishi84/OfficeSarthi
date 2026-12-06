@@ -8,7 +8,7 @@ export function LanguagePicker({ onDone }: { onDone: () => void }) {
     <div className="lang-picker" role="dialog" aria-modal="true" aria-labelledby="lang-picker-title">
       <div className="lang-picker__card">
         <div className="lang-picker__logo" aria-hidden>
-          <img src="/icons/icon-192.png" alt="" width={72} height={72} />
+          <img src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" width={72} height={72} />
         </div>
         <h1 id="lang-picker-title" className="lang-picker__title">
           {languages.map((l) => (
