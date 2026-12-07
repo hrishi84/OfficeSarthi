@@ -45,3 +45,9 @@ Fonts for other scripts (e.g. Gujarati, Tamil) can be added from `@fontsource` i
 `.github/workflows/deploy-pages.yml` builds and publishes to GitHub Pages on every push to `main`.
 One-time setup: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 The build uses relative paths, so it also works on any other static host (Netlify, Cloudflare Pages) as-is.
+
+## v2 (task-first design)
+
+`npm run build:v2` builds the task-first, minimal design into `dist/v2`. The deploy workflow publishes both:
+v1 at the site root and v2 at `/v2/`. The UI is chosen at build time with `VITE_UI=v2` (`src/lib/ui.ts`);
+all tools and translations are shared, so a fix lands in both.

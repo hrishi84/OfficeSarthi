@@ -4,6 +4,9 @@ import { toolById, formatBytes } from '../lib/tools'
 import { navigate } from '../lib/router'
 import { useFiles } from '../lib/files'
 import { PrivacyBadge } from './Header'
+import { isV2 } from '../lib/ui'
+import { Icon } from './Icon'
+import { groupOfTool } from '../lib/groups'
 
 /** Tools that are built. Each loads only when opened, which keeps the home screen fast on slow phones. */
 const BUILT: Record<string, LazyExoticComponent<ComponentType>> = {
@@ -25,9 +28,12 @@ export function ToolPage({ id }: { id: string }) {
   const Built = BUILT[tool.id]
   return (
     <main className="page tool-page">
-      <button className="btn btn--ghost back" onClick={() => navigate('/')}>← {t('tool.back')}</button>
+      <button className="btn btn--ghost back" onClick={() => {
+        const g = isV2 ? groupOfTool(tool.id) : undefined
+        navigate(g && g.tools.length > 1 ? `/group/${g.id}` : '/')
+      }}>{isV2 ? <Icon name="back" size={18} strokeWidth={2} /> : '←'} {t('tool.back')}</button>
       <div className={`tool-page__head tool-card--${tool.category}`}>
-        <span className="tool-page__icon" aria-hidden>{tool.icon}</span>
+        <span className="tool-page__icon" aria-hidden>{isV2 ? <Icon name={tool.id} size={30} /> : tool.icon}</span>
         <div>
           <h1>{t(`tools.${tool.id}.title`)}</h1>
           <p className="muted">{t(`tools.${tool.id}.desc`)}</p>

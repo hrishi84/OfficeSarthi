@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { navigate } from '../lib/router'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { InstallButton } from './PwaPrompts'
+import { isV2 } from '../lib/ui'
+import { Icon } from './Icon'
 
 export function Header() {
   const { t } = useTranslation()
@@ -23,7 +25,7 @@ export function PrivacyBadge() {
   const { t } = useTranslation()
   return (
     <div className="privacy">
-      <span className="privacy__icon" aria-hidden>🔒</span>
+      <span className="privacy__icon" aria-hidden>{isV2 ? <Icon name="lock" size={22} /> : '🔒'}</span>
       <div>
         <strong>{t('privacy.badge')}</strong>
         <p>{t('privacy.detail')}</p>

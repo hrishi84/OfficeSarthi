@@ -193,5 +193,29 @@
     "pagesLabel": "Pages",
     "savePdf": "Save PDF",
     "open": "Open"
+  },
+  "v2": {
+    "hello": "Namaste",
+    "question": "What do you want to do today?",
+    "startFromFile": "Or start from a file",
+    "privacy": "Your files stay on your device. Works without internet.",
+    "groups": {
+      "scan": {
+        "title": "Scan to PDF",
+        "desc": "Photo of papers, or photos into one PDF"
+      },
+      "photo": {
+        "title": "Fix a photo",
+        "desc": "Reduce KB, resize, crop, change format"
+      },
+      "form": {
+        "title": "Photo & signature for forms",
+        "desc": "Exact size for government forms"
+      },
+      "zip": {
+        "title": "ZIP files",
+        "desc": "Open or make a ZIP"
+      }
+    }
   }
 }
