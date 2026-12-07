@@ -13,10 +13,15 @@ export type Tool = {
 }
 
 const IMG = 'image/*'
+const PDF = '.pdf,application/pdf'
 
 export const TOOLS: Tool[] = [
   { id: 'scan', category: 'pdf', icon: '📷', accepts: ['image'], inputAccept: IMG, multiple: true },
   { id: 'imagesToPdf', category: 'pdf', icon: '📄', accepts: ['image'], inputAccept: IMG, multiple: true },
+  { id: 'mergePdf', category: 'pdf', icon: '📑', accepts: ['pdf'], inputAccept: PDF, multiple: true },
+  { id: 'splitPdf', category: 'pdf', icon: '✂️', accepts: ['pdf'], inputAccept: PDF },
+  { id: 'organizePdf', category: 'pdf', icon: '🔃', accepts: ['pdf'], inputAccept: PDF },
+  { id: 'compressPdf', category: 'pdf', icon: '🗜️', accepts: ['pdf'], inputAccept: PDF },
   { id: 'compressImage', category: 'image', icon: '🗜️', accepts: ['image'], inputAccept: IMG },
   { id: 'formPhoto', category: 'image', icon: '🪪', accepts: ['image'], inputAccept: IMG },
   { id: 'resizeImage', category: 'image', icon: '↔️', accepts: ['image'], inputAccept: IMG },

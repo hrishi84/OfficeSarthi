@@ -43,6 +43,22 @@
       "title": "Photos to PDF",
       "desc": "Join photos into one PDF file"
     },
+    "mergePdf": {
+      "title": "Join PDFs",
+      "desc": "Put many PDF files together into one"
+    },
+    "splitPdf": {
+      "title": "Split PDF",
+      "desc": "Take out some pages, or break a PDF into parts"
+    },
+    "organizePdf": {
+      "title": "Arrange PDF pages",
+      "desc": "Change page order, turn pages, or remove pages"
+    },
+    "compressPdf": {
+      "title": "Reduce PDF size",
+      "desc": "Make a PDF smaller in KB, e.g. under 200 KB"
+    },
     "compressImage": {
       "title": "Reduce photo size",
       "desc": "Make a photo smaller in KB, e.g. under 100 KB"
@@ -193,5 +209,63 @@
     "pagesLabel": "Pages",
     "savePdf": "Save PDF",
     "open": "Open"
+  },
+  "pdf": {
+    "pick": "Choose a PDF",
+    "pickHint": "Pick a PDF file from your phone or computer",
+    "pickMany": "Choose PDF files",
+    "pickManyHint": "You can choose many PDF files at once",
+    "loading": "Opening PDF…",
+    "another": "Use another PDF",
+    "locked": "This PDF is locked with a password, so it cannot be changed here. Please use a PDF without a password.",
+    "openError": "This PDF could not be opened. The file may be damaged, or it may not be a PDF."
+  },
+  "merge": {
+    "order": "Files will be joined in this order",
+    "addMore": "Add more PDF files",
+    "remove": "Remove file",
+    "needTwo": "Add at least 2 PDF files to join them.",
+    "button_one": "Join {{count}} file",
+    "button_other": "Join {{count}} files"
+  },
+  "split": {
+    "how": "What do you want?",
+    "pick": "Take out some pages",
+    "pickHint": "Make a new PDF with only the pages you choose",
+    "each": "Every page separately",
+    "eachHint": "Make {{count}} PDFs, one for each page",
+    "every": "Split into parts",
+    "everyHint": "For example, every 2 pages",
+    "pagesLabel": "Which pages?",
+    "example": "For example: 1-3, 5",
+    "pagesHelp": "This PDF has {{count}} pages. Use a comma between pages and a dash for a range.",
+    "badPages": "Please write page numbers between 1 and {{count}}, like 1-3, 5",
+    "everyLabel": "Pages in each part",
+    "pagesSuffix": "pages",
+    "willMake_one": "This will make {{count}} PDF.",
+    "willMake_other": "This will make {{count}} PDFs.",
+    "button": "Split PDF",
+    "ready_one": "{{count}} PDF is ready",
+    "ready_other": "{{count}} PDFs are ready",
+    "save": "Save",
+    "makeZip": "Save all together as one ZIP file",
+    "saveZip": "Save ZIP file",
+    "zipHint": "A ZIP file keeps all the parts together in one file."
+  },
+  "organize": {
+    "hint": "Use the buttons under each page to move it, turn it, or remove it. Then save the new PDF.",
+    "turnAll": "Turn all pages",
+    "reset": "Undo all changes",
+    "was": "was page {{n}}",
+    "noPages": "All pages are removed. Undo the changes to start again.",
+    "button": "Save new PDF"
+  },
+  "compressPdf": {
+    "target": "The PDF should be under",
+    "button": "Reduce PDF size",
+    "alreadySmall": "This PDF is already under {{size}}. You can use it as it is, or make it even smaller.",
+    "howItWorks": "If needed, pages are saved as pictures to make the file smaller. The text will look the same but cannot be copied.",
+    "flattened": "To reach this size, pages were saved as pictures. Text cannot be selected or copied, but it reads the same.",
+    "notReached": "We could not make it under {{size}}. This is the smallest we could make ({{got}}). Try splitting the PDF into parts."
   }
 }

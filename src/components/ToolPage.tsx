@@ -14,6 +14,10 @@ const BUILT: Record<string, LazyExoticComponent<ComponentType>> = {
   cropImage: lazy(() => import('../tools/CropImage')),
   convertImage: lazy(() => import('../tools/ConvertImage')),
   formPhoto: lazy(() => import('../tools/FormPhoto')),
+  mergePdf: lazy(() => import('../tools/MergePdf')),
+  splitPdf: lazy(() => import('../tools/SplitPdf')),
+  organizePdf: lazy(() => import('../tools/OrganizePdf')),
+  compressPdf: lazy(() => import('../tools/CompressPdf')),
 }
 
 /** Shell every tool page shares. Each tool's own UI replaces the placeholder in later steps. */

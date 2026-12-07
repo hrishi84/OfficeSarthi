@@ -30,7 +30,7 @@ export default defineConfig({
       },
       workbox: {
         // Cache everything the app needs (incl. fonts and, later, WASM) so it runs fully offline.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,json}'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,woff2,wasm,json}'],
         maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
         // Hash routing: every screen is index.html, so no navigation fallback is needed.
         navigateFallback: null,
