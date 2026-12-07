@@ -2,6 +2,8 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+const v2 = process.env.VITE_UI === 'v2'
+
 export default defineConfig({
   // Relative paths: the same build works at a domain root or in a sub-folder (e.g. GitHub Pages).
   base: './',
@@ -11,8 +13,9 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'OfficeSarthi · ऑफिस सारथी',
-        short_name: 'OfficeSarthi',
+        name: v2 ? 'OfficeSarthi v2 · ऑफिस सारथी' : 'OfficeSarthi · ऑफिस सारथी',
+        short_name: v2 ? 'OfficeSarthi v2' : 'OfficeSarthi',
+        id: v2 ? 'officesarthi-v2' : 'officesarthi',
         description: 'Simple office tools in English, हिंदी and मराठी. Files never leave your device.',
         lang: 'en',
         start_url: './',

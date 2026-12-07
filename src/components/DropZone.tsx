@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { formatBytes, toolsForFiles } from '../lib/tools'
 import { useFiles } from '../lib/files'
 import { ToolCard } from './ToolCard'
+import { isV2 } from '../lib/ui'
+import { Icon } from './Icon'
 
 /** "Choose a file" box. After a pick, it asks what to do and shows only tools that fit the file. */
 export function DropZone() {
@@ -20,7 +22,7 @@ export function DropZone() {
     return (
       <section className="drop drop--chosen" aria-live="polite">
         <div className="drop__summary">
-          <span aria-hidden className="drop__fileicon">📎</span>
+          <span aria-hidden className="drop__fileicon">{isV2 ? <Icon name="file" /> : '📎'}</span>
           <div>
             <strong>{files.length === 1 ? files[0].name : t('drop.files', { count: files.length })}</strong>
             <span className="muted"> · {formatBytes(files.reduce((s, f) => s + f.size, 0))}</span>
@@ -47,7 +49,7 @@ export function DropZone() {
       onDrop={(e) => { e.preventDefault(); setDragging(false); pick(e.dataTransfer.files) }}
     >
       <button className="drop__button" onClick={() => input.current?.click()}>
-        <span className="drop__icon" aria-hidden>⬆️</span>
+        <span className="drop__icon" aria-hidden>{isV2 ? <Icon name="upload" size={30} /> : '⬆️'}</span>
         <span className="drop__title">{t('drop.title')}</span>
         <span className="drop__hint">{t('drop.hint')}</span>
       </button>

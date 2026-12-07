@@ -9,6 +9,10 @@ import { ToolCard } from './components/ToolCard'
 import { ToolPage } from './components/ToolPage'
 import { LanguagePicker } from './components/LanguagePicker'
 import { UpdateToast } from './components/PwaPrompts'
+import { isV2 } from './lib/ui'
+import { groupById } from './lib/groups'
+import { HomeV2 } from './components/v2/HomeV2'
+import { GroupPage } from './components/v2/GroupPage'
 
 function Home() {
   const { t } = useTranslation()
@@ -35,11 +39,12 @@ export default function App() {
   const [chooseLang, setChooseLang] = useState(needsLanguageChoice)
   const toolMatch = route.match(/^\/tool\/([\w-]+)/)
   const toolId = toolMatch && toolById(toolMatch[1]) ? toolMatch[1] : null
+  const group = isV2 ? groupById(route.match(/^\/group\/([\w-]+)/)?.[1] ?? '') : undefined
 
   return (
     <>
       <Header />
-      {toolId ? <ToolPage id={toolId} /> : <Home />}
+      {toolId ? <ToolPage id={toolId} /> : group ? <GroupPage group={group} /> : isV2 ? <HomeV2 /> : <Home />}
       {!chooseLang && <UpdateToast />}
       {chooseLang && <LanguagePicker onDone={() => setChooseLang(false)} />}
     </>

@@ -24,7 +24,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # v1 at the site root, v2 (task-first design) at /v2/
+      - run: npm run build:all
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
