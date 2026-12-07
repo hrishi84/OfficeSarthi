@@ -31,6 +31,7 @@ Fonts for other scripts (e.g. Gujarati, Tamil) can be added from `@fontsource` i
 - `src/components/ToolPage.tsx`: the shared tool page shell (each tool's UI lands here in later steps).
 - `src/components/LanguagePicker.tsx`: first-visit language picker.
 - `src/components/PwaPrompts.tsx`: install button, offline-ready and update toasts.
+- `src/lib/pdfTools.ts`: PDF editing (pdf-lib) and page drawing (pdf.js, loaded only by PDF tools).
 - `vite.config.ts`: PWA manifest and offline caching.
 
 ## Roadmap
@@ -38,7 +39,9 @@ Fonts for other scripts (e.g. Gujarati, Tamil) can be added from `@fontsource` i
 1. ✅ Foundation: app shell, PWA, languages
 2. ✅ Image tools: convert, crop, resize, reduce to target KB, form photo/signature
 3. ✅ PDF scanner: camera capture, edge detection, perspective fix, scan filter, multi-page PDF (+ Photos to PDF)
-4. ZIP tools and launch
+4. ✅ PDF tools: join, split, arrange pages (order/turn/remove), reduce PDF size to a target KB
+5. ZIP tools and launch
+6. More PDF tools: page numbers, watermark, password lock/unlock, sign a PDF
 
 ## Deploy
 

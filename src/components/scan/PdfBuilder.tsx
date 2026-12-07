@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useFiles } from '../../lib/files'
-import { fileKind, formatBytes } from '../../lib/tools'
+import { fileKind } from '../../lib/tools'
 import { makePdf, pdfName, type PageSize } from '../../lib/pdf'
 import type { ScanFilter } from '../../lib/scan/process'
 import { Choices, Failed, RunButton, useJob } from '../../tools/common'
-import { useObjectUrl } from '../image/useImage'
+import { PdfResult } from '../pdf/PdfResult'
 import { CornerEditor } from './CornerEditor'
 import { closeDraft, editPage, finishDraft, openDraft, renderDraft, type Draft, type Page } from './pages'
 
@@ -228,27 +228,5 @@ function MakePdf({ pages, prefix }: { pages: Page[]; prefix: string }) {
       </div>
       {job.result && <PdfResult {...job.result} />}
     </>
-  )
-}
-
-function PdfResult({ blob, name, pages }: { blob: Blob; name: string; pages: number }) {
-  const { t } = useTranslation()
-  const url = useObjectUrl(blob)
-  const file = new File([blob], name, { type: 'application/pdf' })
-  const canShare = typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })
-  return (
-    <section className="panel result" aria-live="polite">
-      <h2 className="result__title">✅ {t('scan.pdfReady')}</h2>
-      <dl className="result__stats">
-        <div><dt>{t('scan.pagesLabel')}</dt><dd>{pages}</dd></div>
-        <div><dt>{t('img.size')}</dt><dd>{formatBytes(blob.size)}</dd></div>
-      </dl>
-      <p className="muted break">📄 {name}</p>
-      <div className="result__actions">
-        <a className="btn btn--primary btn--big" href={url} download={name}>⬇️ {t('scan.savePdf')}</a>
-        {url && <a className="btn btn--ghost btn--big" href={url} target="_blank" rel="noreferrer">👁️ {t('scan.open')}</a>}
-        {canShare && <button className="btn btn--ghost btn--big" onClick={() => navigator.share({ files: [file] }).catch(() => {})}>📤 {t('img.share')}</button>}
-      </div>
-    </section>
   )
 }
